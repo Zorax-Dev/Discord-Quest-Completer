@@ -47,7 +47,7 @@
   {
     "name": "Where Winds Meet",
     "id": "1437509662303059998",
-    "exe": "where winds meet.exe",
+    "exe": "wwm.exe",
     "aliases": [
       "WWM",
       "Where Winds Meet Quest"
@@ -55,7 +55,7 @@
     "is_quest": true,
     "activity": false,
     "has_exe": true,
-    "exe_path": "where winds meet.exe"
+    "exe_path": "wwm.exe"
   },
   {
     "name": "Marvel Tokon: Fighting Souls",
@@ -74,7 +74,7 @@
   {
     "name": "Battlefield 6",
     "id": "1425690433018925056",
-    "exe": "bf6event.exe",
+    "exe": "bf6.exe",
     "aliases": [
       "BF6",
       "Battlefield 6 Event"
@@ -82,7 +82,7 @@
     "is_quest": true,
     "activity": false,
     "has_exe": true,
-    "exe_path": "bf6event.exe"
+    "exe_path": "battlefield 6/bf6.exe"
   },
   {
     "name": "Path of Exile 2",
@@ -161,7 +161,7 @@
     "name": "MapleStory Classic World",
     "id": "1565580212664795249",
     "exe": "maplestory.exe",
-    "exe_path": "maplestorycw/appdata/maplestory.exe",
+    "exe_path": "mscw/maplestory.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -364,8 +364,8 @@
   {
     "name": "DragonSword: Awakening",
     "id": "1515195654023024681",
-    "exe": "dsclient-win64-shipping.exe",
-    "exe_path": "dsclient-win64-shipping.exe",
+    "exe": "dsclient.exe",
+    "exe_path": "dsclient.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -388,8 +388,8 @@
   {
     "name": "Onimusha: Way of the Sword",
     "id": "1512292746889662576",
-    "exe": "onimushawots.exe",
-    "exe_path": "onimushawots.exe",
+    "exe": "onimushawots_demo.exe",
+    "exe_path": "onimushawots_demo.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -400,8 +400,8 @@
   {
     "name": "GearUP",
     "id": "1512256241806606387",
-    "exe": "gearup_booster.exe",
-    "exe_path": "gearup_booster.exe",
+    "exe": "gearup_ball.exe",
+    "exe_path": "gearup_ball.exe",
     "has_exe": true,
     "args": null,
     "non_game": true,
@@ -440,8 +440,8 @@
   {
     "name": "World of Tanks: HEAT",
     "id": "1509226028911038565",
-    "exe": "engine_launcher.exe",
-    "exe_path": "wot heat/bin/engine_launcher.exe",
+    "exe": "wgcs_api.exe",
+    "exe_path": "wgcs_api.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -452,8 +452,8 @@
   {
     "name": "Ragnarok: The New World",
     "id": "1506678780612050944",
-    "exe": "game.exe",
-    "exe_path": "roworld/game.exe",
+    "exe": "downloader.exe",
+    "exe_path": "roworldsea/downloader.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -519,7 +519,7 @@
     "name": "PLAYNE",
     "id": "1482041346180251800",
     "exe": "playne-win64-shipping.exe",
-    "exe_path": "playne-win64-shipping.exe",
+    "exe_path": "win64/playne-win64-shipping.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -2924,8 +2924,8 @@
   {
     "name": "Storm Lancers",
     "id": "1443287416030105692",
-    "exe": "stormheartsteam-win64-shipping.exe",
-    "exe_path": "stormheartsteam-win64-shipping.exe",
+    "exe": "stormlancersdemosteam-win64-shipping.exe",
+    "exe_path": "stormlancersdemosteam-win64-shipping.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -4382,8 +4382,8 @@
   {
     "name": "Blue Protocol: Star Resonance",
     "id": "1425830254437601330",
-    "exe": "bpsr_epic.exe",
-    "exe_path": "blueprotocolstarresolw5ks/bpsr_epic.exe",
+    "exe": "bpsr.exe",
+    "exe_path": "bpsr.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -4526,8 +4526,8 @@
   {
     "name": "Call of Duty: Black Ops 7",
     "id": "1423760184819581080",
-    "exe": "sp25-cod.exe",
-    "exe_path": "sp25-cod.exe",
+    "exe": "cod25-cod.exe",
+    "exe_path": "cod25-cod.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,
@@ -4674,8 +4674,8 @@
   {
     "name": "EA Sports FC 26",
     "id": "1421154726023532544",
-    "exe": "fc26.exe",
-    "exe_path": "ea sports fc 26/fc26.exe",
+    "exe": "fc26_showcase.exe",
+    "exe_path": "ea sports fc 26/fc26_showcase.exe",
     "has_exe": true,
     "args": null,
     "non_game": false,

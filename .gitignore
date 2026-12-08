@@ -17,3 +17,9 @@ token.txt
 
 # Local code-analysis graph cache (contains machine paths)
 graphify-out/
+
+# Packaged executables are build artifacts, never committed.
+# The tiny win_sleeper.exe runtime helper is required by the Windows flow.
+*.exe
+*.msi
+!quest_studio/assets/win_sleeper.exe
