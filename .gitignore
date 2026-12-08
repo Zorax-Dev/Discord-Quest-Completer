@@ -1,0 +1,19 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+build/
+dist/
+
+# Local user preferences, runtime cache & credentials
+data/ui_settings.json
+data/webview_cache/
+token.txt
+.env
+*.log
+*.tmp
+
+# Local code-analysis graph cache (contains machine paths)
+graphify-out/
