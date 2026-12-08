@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="stone-heart">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Quest Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Primary">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="4" width="24" height="24" rx="8"/>
+          <path d="M16 22v-8"/>
+          <path d="M16 15.5c0-3.5 2.4-5.8 5.8-5.8 0 3.5-2.4 5.8-5.8 5.8z"/>
+          <path d="M16 18.2c0-2.8-1.9-4.6-4.6-4.6 0 2.8 1.9 4.6 4.6 4.6z"/>
+        </svg>
+        <span class="brand-name">Quest Studio</span>
+      </div>
+
+      <div class="nav-wrap">
+        <p class="nav-label">Menu</p>
+        <ul class="nav-list" role="tablist" aria-orientation="vertical">
+          <li>
+            <button type="button" class="nav-btn is-active" data-view="overview" role="tab" aria-selected="true">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+              <span>Overview</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="catalog" role="tab" aria-selected="false">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+              <span>Catalog</span>
+              <span class="nav-badge" id="nav-running-badge" hidden>0</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-view="roblox" role="tab" aria-selected="false">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5" transform="rotate(12 12 12)"/><rect x="10" y="10" width="4" height="4" rx="0.6" transform="rotate(12 12 12)"/></svg>
+              <span>Roblox</span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="nav-label nav-label-gap">General</p>
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-btn" data-view="settings" role="tab" aria-selected="false">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Settings</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Compact Sidebar Footer Status -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-top">
+          <span class="status-dot" id="sidebar-discord-dot"></span>
+          <span class="sidebar-card-label" id="sidebar-discord-text">Discord checking</span>
+        </div>
+        <p class="sidebar-card-title" id="sidebar-session-title">Idle</p>
+        <button type="button" class="btn-sidebar-action" id="btn-sidebar-stop" hidden>Stop active</button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Top Header -->
+      <header class="topbar">
+        <form class="search-form" id="global-search-form" role="search">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search" type="search" autocomplete="off" placeholder="Search games, Untitled Boxing Game, Firefox, exe, or App ID" aria-label="Search catalog">
+        </form>
+
+        <div class="topbar-actions">
+          <div class="theme-seg" role="group" aria-label="Theme">
+            <button type="button" class="theme-pill is-active" data-theme-pick="stone-heart">Stone Heart</button>
+            <button type="button" class="theme-pill" data-theme-pick="harmonious">Harmonious</button>
+            <button type="button" class="theme-pill" data-theme-pick="ink">INK</button>
+          </div>
+
+          <span class="status-pill" id="sync-pill">
+            <span class="pill-dot" id="sync-dot"></span>
+            <span id="sync-text">Syncing</span>
+          </span>
+
+          <button type="button" class="btn-ghost btn-compact" id="btn-top-stop" hidden>Stop all</button>
+        </div>
+      </header>
+
+      <!-- Workspace Canvas -->
+      <main class="workspace" id="workspace">
+        <!-- OVERVIEW VIEW -->
+        <section class="view is-active" id="view-overview" aria-labelledby="h-overview">
+          <div class="view-head">
+            <div>
+              <h1 id="h-overview">Overview</h1>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn-ghost" id="btn-sync-now">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                <span>Sync catalog</span>
+              </button>
+              <button type="button" class="btn-primary" id="btn-open-add-modal">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add App ID</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <!-- 3 Essential Stat Cards -->
+            <article class="card stat-card stat-hero" data-jump="catalog">
+              <div class="stat-top">
+                <h2>Catalog</h2>
+                <button type="button" class="icon-circle" data-jump="catalog" aria-label="Open catalog">
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </button>
+              </div>
+              <p class="stat-val" id="stat-total">0</p>
+              <p class="stat-note" id="stat-total-note">Detectable entries</p>
+            </article>
+
+            <article class="card stat-card" data-jump="roblox">
+              <div class="stat-top">
+                <h2>Roblox &amp; Apps</h2>
+                <button type="button" class="icon-circle" data-jump="roblox" aria-label="Open Roblox launcher">
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </button>
+              </div>
+              <p class="stat-val" id="stat-roblox">0</p>
+              <p class="stat-note" id="stat-roblox-note">Untitled Boxing, Firefox</p>
+            </article>
+
+            <article class="card stat-card" data-jump="catalog-running">
+              <div class="stat-top">
+                <h2>Running</h2>
+                <button type="button" class="icon-circle" data-jump="catalog-running" aria-label="View running processes">
+                  <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </button>
+              </div>
+              <p class="stat-val" id="stat-running">0</p>
+              <p class="stat-note" id="stat-running-note">No active process</p>
+            </article>
+
+            <!-- Quick Launch: Firefox + Untitled Boxing Game + Browsers -->
+            <section class="card card-apps" aria-label="Quick Launch">
+              <div class="card-head">
+                <h2>Quick Launch</h2>
+                <button type="button" class="btn-chip" id="btn-see-all-apps">Browse apps</button>
+              </div>
+              <ul class="quick-list" id="quick-apps-list"></ul>
+            </section>
+
+            <!-- Active Processes + Discord Status -->
+            <section class="card card-active" aria-label="Active processes">
+              <div class="card-head">
+                <h2>Active Processes</h2>
+                <span class="muted-tag" id="discord-client-tag">Discord Closed</span>
+              </div>
+              <ul class="quick-list" id="active-process-list"></ul>
+            </section>
+
+            <!-- Latest Releases Card -->
+            <section class="card card-recent" aria-label="Latest games">
+              <div class="card-head">
+                <h2>Latest Releases</h2>
+                <button type="button" class="btn-chip" id="btn-see-latest">View latest</button>
+              </div>
+              <ul class="quick-list" id="overview-latest-list"></ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- CATALOG VIEW -->
+        <section class="view" id="view-catalog" aria-labelledby="h-catalog">
+          <div class="view-head">
+            <div>
+              <h1 id="h-catalog">Catalog</h1>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn-ghost" id="btn-search-live">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Search live</span>
+              </button>
+              <button type="button" class="btn-primary" id="btn-catalog-add">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add App ID</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="seg-bar" role="group" aria-label="Catalog filters">
+              <button type="button" class="seg-btn is-active" data-filter="all">All</button>
+              <button type="button" class="seg-btn" data-filter="latest">Latest</button>
+              <button type="button" class="seg-btn" data-filter="roblox">Roblox</button>
+              <button type="button" class="seg-btn" data-filter="apps">Apps &amp; Browsers</button>
+              <button type="button" class="seg-btn" data-filter="quests">Quests</button>
+              <button type="button" class="seg-btn" data-filter="activities">Activities</button>
+              <button type="button" class="seg-btn" data-filter="running">Running</button>
+            </div>
+            <span class="catalog-count" id="catalog-count">0 items</span>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-name">Name</th>
+                    <th scope="col" class="col-exe">Executable</th>
+                    <th scope="col" class="col-type">Type</th>
+                    <th scope="col" class="col-date">Added</th>
+                    <th scope="col" class="col-act">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="catalog-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROBLOX VIEW -->
+        <section class="view" id="view-roblox" aria-labelledby="h-roblox">
+          <div class="view-head">
+            <div>
+              <h1 id="h-roblox">Roblox</h1>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn-primary" id="btn-ubg-start">Start Untitled Boxing Game</button>
+            </div>
+          </div>
+
+          <div class="card roblox-card">
+            <form class="roblox-form" id="roblox-custom-form">
+              <input id="roblox-exp-input" type="text" autocomplete="off" placeholder="Enter any Roblox game (e.g. Untitled Boxing Game)" aria-label="Roblox game name">
+              <button type="submit" class="btn-primary" id="btn-roblox-custom-start">Start</button>
+            </form>
+            <p class="roblox-hint">Emulates Roblox Desktop + Discord Rich Presence</p>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-name">Experience</th>
+                    <th scope="col" class="col-exe">Executable</th>
+                    <th scope="col" class="col-status">Status</th>
+                    <th scope="col" class="col-act">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="roblox-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS VIEW -->
+        <section class="view" id="view-settings" aria-labelledby="h-settings">
+          <div class="view-head">
+            <div>
+              <h1 id="h-settings">Settings</h1>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <h2>Palette Theme</h2>
+              <div class="theme-cards" id="settings-theme-list">
+                <button type="button" class="theme-card is-active" data-theme-pick="stone-heart">
+                  <span class="theme-card-name">Stone Heart</span>
+                  <span class="swatches">
+                    <span style="background:#4D4E49"></span>
+                    <span style="background:#626868"></span>
+                    <span style="background:#96846A"></span>
+                    <span style="background:#DCB789"></span>
+                  </span>
+                </button>
+                <button type="button" class="theme-card" data-theme-pick="harmonious">
+                  <span class="theme-card-name">Harmonious</span>
+                  <span class="swatches">
+                    <span style="background:#191715"></span>
+                    <span style="background:#453C45"></span>
+                    <span style="background:#68565B"></span>
+                    <span style="background:#876A67"></span>
+                    <span style="background:#B68168"></span>
+                    <span style="background:#CE9A73"></span>
+                    <span style="background:#E8AF7D"></span>
+                  </span>
+                </button>
+                <button type="button" class="theme-card" data-theme-pick="ink">
+                  <span class="theme-card-name">INK</span>
+                  <span class="swatches">
+                    <span style="background:#101511"></span>
+                    <span style="background:#1E2528"></span>
+                    <span style="background:#2B3A4C"></span>
+                    <span style="background:#485A74"></span>
+                    <span style="background:#AEA488"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile / Narrow Tab Bar -->
+  <nav class="mobile-nav" aria-label="Primary mobile">
+    <button type="button" class="mob-btn is-active" data-view="overview">Overview</button>
+    <button type="button" class="mob-btn" data-view="catalog">Catalog</button>
+    <button type="button" class="mob-btn" data-view="roblox">Roblox</button>
+    <button type="button" class="mob-btn" data-view="settings">Settings</button>
+  </nav>
+
+  <!-- Native Modal Dialog for Add App ID / URL -->
+  <dialog id="add-app-dialog" closedby="any" aria-labelledby="add-dialog-title">
+    <form id="add-app-form" method="dialog">
+      <div class="dialog-head">
+        <h1 id="add-dialog-title">Add App or Game</h1>
+        <button type="button" class="icon-close" id="btn-close-dialog" aria-label="Close">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <label class="dialog-label">
+        Discord App ID, URL, or Executable
+        <input id="add-app-input" type="text" required autocomplete="off" placeholder="e.g. 1491208267928703226, firefox.exe, or roblox:Untitled Boxing Game" autofocus>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn-ghost" id="btn-cancel-dialog">Cancel</button>
+        <button type="submit" class="btn-primary">Fetch &amp; Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-wrap" aria-live="polite">
+    <p class="toast" id="toast" hidden></p>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
